@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101112" />
+  <title>CLIPVANTA — Turn long videos into short clips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>CLIPVANTA</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span>✦</span> Create clips</a>
+      <a class="nav-item muted" href="#"><span>▣</span> My projects <small>SOON</small></a>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><div><b>Need a hand?</b><p>We're building something great.</p></div></div>
+        <div class="profile"><div class="avatar">C</div><div><b>Creator</b><p>Free workspace</p></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Create clips</b></div><div class="status-pill"><i></i> AI studio</div></header>
+      <section class="hero">
+        <div class="eyebrow"><span></span> YOUR CONTENT, MULTIPLIED</div>
+        <h1>One video.<br><em>Many moments.</em></h1>
+        <p class="hero-copy">Turn long-form videos into short, share-worthy clips with the help of AI.</p>
+      </section>
+
+      <section class="workspace-card">
+        <div class="card-heading"><div><h2>Start a new project</h2><p>Upload a video and let CLIPVANTA find the moments.</p></div><div class="step-tag">01 <span> / 02</span></div></div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="videoInput" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.m4v" hidden />
+          <div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></div>
+          <h3>Drop your video here</h3>
+          <p>or <button class="browse-btn" id="browseBtn">browse files</button> from your device</p>
+          <div class="file-rules"><span>MP4, MOV, WEBM</span><b>•</b><span>Up to 2 GB in this MVP</span></div>
+        </div>
+        <div class="selected-file" id="selectedFile" hidden><span class="file-icon">▣</span><div><b id="fileName"></b><small id="fileSize"></small></div><button id="removeFile" aria-label="Remove file">×</button></div>
+        <div class="options-row"><div><b>Clip format</b><small>Vertical video for TikTok, Reels & Shorts</small></div><div class="format-chip"><span>▯</span> 9:16 <i>✓</i></div></div>
+        <button class="primary-btn" id="createBtn" disabled><span>✦</span> Generate my clips <span class="arrow">→</span></button>
+        <p class="privacy-note">Your video is used only to process your clips in this workspace.</p>
+      </section>
+
+      <section class="progress-card" id="progressCard" hidden>
+        <div class="progress-top"><div><span class="processing-dot"></span><b id="progressTitle">Preparing your video</b></div><span id="progressStatus">Queued</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="progressMessage">Keep this page open while CLIPVANTA works on your video.</p>
+      </section>
+
+      <section class="results" id="results" hidden><div class="results-heading"><div><div class="eyebrow">YOUR HIGHLIGHTS</div><h2>Your clips are ready.</h2><p id="resultCount"></p></div><span class="complete-badge">✓ Completed</span></div><div class="clip-grid" id="clipGrid"></div></section>
+      <footer>CLIPVANTA <span>·</span> Make every moment count.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
